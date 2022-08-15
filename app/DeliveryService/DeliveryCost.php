@@ -35,39 +35,64 @@ class DeliveryCost
         return $this->base_cost;
     }
 
+    /**
+     * @param float $weight
+     * @return $this
+     */
     public function setWeight(float $weight): DeliveryCost
     {
         $this->weight = $weight;
         return $this;
     }
 
+    /**
+     * @return float
+     */
     public function getWeight(): float
     {
         return $this->weight;
     }
 
+    /**
+     * @param int $number_of_package
+     * @return $this
+     */
     public function setNumberOfPackage(int $number_of_package): DeliveryCost
     {
         $this->number_of_package = $number_of_package;
         return $this;
     }
 
+    /**
+     * @return int
+     */
     public function getNumberOfPackage(): int
     {
         return $this->number_of_package;
     }
 
+    /**
+     * @param float $distance
+     * @return $this
+     */
     public function setDistance(float $distance): DeliveryCost
     {
         $this->distance = $distance;
         return $this;
     }
 
+    /**
+     * @return float
+     */
     public function getDistance(): float
     {
         return $this->distance;
     }
 
+    /**
+     * @param float $amount
+     * @return $this
+     */
     public function setDiscountAmount(float $amount): DeliveryCost
     {
         $this->discount_amount = $amount;
@@ -75,7 +100,7 @@ class DeliveryCost
     }
 
     /**
-     * @return float|int
+     * @return float
      */
     public function getDiscountAmount(): float
     {

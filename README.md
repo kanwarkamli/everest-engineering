@@ -7,58 +7,55 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+## Everest Engineering - Coding Challenge
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Background
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Kiki**, a first-time entrepreneur from the city of Koriko has decided to open a **small distance courier service** to deliver packages, with her friend Tombo and cat Joji.
+Kiki has invested in **N** no. of vehicles and have **driver partners** to drive each vehicle & deliver packages.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Problem 01
+### Delivery Cost Estimation with Offers
 
-## Learning Laravel
+Since it’s a new business, the team has decided to **pass coupons** around the town which will help them attract more customers.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Pre-requisites
+1. Only **one** offer code can be applied for any given package.
+2. Package should meet the required mentioned **offer criterias**.
+3. If offer code is **not valid/found**, discounted amount will be equal to 0.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Offer Criteria
+The offers can be used according to the criteria that Tombo has captured in this table. Discount will not be provided if no offer code is applied.
 
-## Laravel Sponsors
+|                           | Distance (km) | Weight (kg) |
+|---------------------------|:-------------:|:-----------:|
+| **OFR001** (10% Discount) |     < 200     |  70 - 200   |
+| **OFR002** (7% Discount)  |   50 - 150    |  100 - 250  |
+| **OFR003** (5% Discount)  |   50 - 250    |  10 - 150   |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Challenge / Question
 
-### Premium Partners
+You are required to build a command line application to estimate the **total delivery cost** of each package with an offer code (if applicable).
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+`Base Delivery Cost + (Package Total Weight * 10) + (Distance to Destination * 5) = Delivery Cost`
 
-## Contributing
+## Solution
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+I'm using Laravel Sail because it provides easy and a great starting point for building a Laravel application with Docker. So, it is easier to deploy without require prior Docker experience.
 
-## Code of Conduct
+### Deployment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+To deploy this clone and run these commands:
 
-## Security Vulnerabilities
+```bash
+  mkdir everest-engineering && cd everest-engineering
+  git clone https://github.com/kanwarkamli/everest-engineering.git .
+  ./vendor/bin/sail up
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Testing
+To run the test, execute the following command:
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+  ./vendor/bin/sail artisan test
+```

@@ -43,6 +43,10 @@ You are required to build a command line application to estimate the **total del
 
 I'm using Laravel Sail because it provides easy and a great starting point for building a Laravel application with Docker. So, it is easier to deploy without require prior Docker experience.
 
+### Stack/Technology used
+- PHP 8
+- Laravel Sail
+
 ### Deployment
 
 To deploy this clone and run these commands:
@@ -53,9 +57,21 @@ To deploy this clone and run these commands:
   ./vendor/bin/sail up
 ```
 
+### Using the app
+
+Once the containers are running:
+
+```bash
+  ./vendor/bin/sail artisan delivery:cost
+```
+
+![delivery:cost 1](readme/app-1.gif)
+
 ### Testing
 To run the test, execute the following command:
 
 ```bash
   ./vendor/bin/sail artisan test
 ```
+
+![artisan test](readme/readme-test.gif)

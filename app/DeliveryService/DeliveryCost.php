@@ -10,18 +10,26 @@ class DeliveryCost
     private int $number_of_package;
     private float $distance;
     private float $weight = 0;
+    private int|float $discount_amount;
 
     public function __construct()
     {
         //
     }
 
+    /**
+     * @param float $base_cost
+     * @return $this
+     */
     public function setBaseCost(float $base_cost): DeliveryCost
     {
         $this->base_cost = $base_cost;
         return $this;
     }
 
+    /**
+     * @return float
+     */
     public function getBaseCost(): float
     {
         return $this->base_cost;
@@ -60,14 +68,18 @@ class DeliveryCost
         return $this->distance;
     }
 
+    public function setDiscountAmount(float $amount): DeliveryCost
+    {
+        $this->discount_amount = $amount;
+        return $this;
+    }
+
     /**
-     * @param OfferInterface $offer
      * @return float|int
      */
-    public function getDiscountAmount(OfferInterface $offer): float|int
+    public function getDiscountAmount(): float
     {
-        $total_cost = $this->base_cost + ($this->weight * 10) + ($this->distance * 5);
-        return $offer->getDiscountRate() * $total_cost;
+        return $this->discount_amount;
     }
 
     /**
@@ -84,9 +96,11 @@ class DeliveryCost
         if (!is_null($offer)
             && $offer->isEligible()
         ) {
-            return $total_cost - ($offer->getDiscountRate() * $total_cost);
+            $this->setDiscountAmount($offer->getDiscountRate() * $total_cost);
+            return $total_cost - $this->getDiscountAmount();
         }
 
+        $this->setDiscountAmount(0);
         return $total_cost;
     }
 }

@@ -52,25 +52,18 @@ class EstimateDeliveryCost extends Command
                 $delivery_cost->setWeight($package_weight);
                 $delivery_cost->setDistance($package_distance);
 
-                if ($package_offer_code) {
-                    try {
-                        $offer_factory = new OfferFactory();
-                        $offer = $offer_factory->initialize($package_offer_code, $delivery_cost);
-                    } catch (\Exception $e) {
-                        $this->error($e->getMessage());
-                        return 1;
-                    }
+                try {
+                    $offer_factory = new OfferFactory();
+                    $offer = $offer_factory->initialize($package_offer_code, $delivery_cost);
 
-                    $discount_amount = $delivery_cost->getDiscountAmount($offer);
                     $delivery_cost_total = $delivery_cost->calculate($offer);
-                } else {
-                    $discount_amount = 0;
+                } catch (\Exception $e) {
                     $delivery_cost_total = $delivery_cost->calculate();
                 }
 
                 $result_collections[] = [
                     'package_no' => "PKG{$i}",
-                    'discount_amount' => $discount_amount,
+                    'discount_amount' => $delivery_cost->getDiscountAmount(),
                     'delivery_cost_total' => $delivery_cost_total,
                 ];
             }

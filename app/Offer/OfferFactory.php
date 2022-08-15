@@ -7,12 +7,12 @@ use App\DeliveryService\DeliveryCost;
 class OfferFactory
 {
     /**
-     * @param string $code
+     * @param $code
      * @param DeliveryCost $delivery_cost
      * @return OfferInterface
      * @throws \Exception
      */
-    public function initialize(string $code, DeliveryCost $delivery_cost): OfferInterface
+    public function initialize($code, DeliveryCost $delivery_cost): OfferInterface
     {
         switch (strtolower($code)) {
             case 'ofr001':

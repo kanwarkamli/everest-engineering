@@ -68,8 +68,8 @@ class EstimateDeliveryCostTest extends TestCase
             ->expectsQuestion('Enter [PKG1] weight in KG', 10)
             ->expectsQuestion('Enter [PKG1] distance in KM', 100)
             ->expectsQuestion('Enter [PKG1] offer code (if applicable)', 'randomcode')
-            ->expectsOutput('Offer code not existed!')
-            ->assertFailed();
+            ->expectsTable(['Package', 'Discount', 'Estimate Cost'], [['PKG1', 0, 700]])
+            ->assertSuccessful();
     }
 
 }

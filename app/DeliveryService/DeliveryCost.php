@@ -2,15 +2,15 @@
 
 namespace App\DeliveryService;
 
-use App\Offer\OfferInterface;
+use App\Offer\Offer;
 
-class DeliveryCost
+class DeliveryCost extends Offer
 {
-    private float $base_cost;
-    private int $number_of_package;
-    private float $distance;
-    private float $weight = 0;
-    private int|float $discount_amount;
+    protected float $base_cost;
+    protected int $number_of_package;
+    protected float $distance;
+    protected float $weight = 0;
+    protected int|float $discount_amount;
 
     public function __construct()
     {
@@ -111,21 +111,27 @@ class DeliveryCost
      * Calculate the delivery cost
      * Base delivery cost + (Package total weight * 10) + (Distance to destination * 5)
      *
-     * @param OfferInterface|null $offer
      * @return float
      */
-    public function calculate(OfferInterface $offer = null): float
+    public function calculate(): float
     {
-        $total_cost = $this->base_cost + ($this->weight * 10) + ($this->distance * 5);
+        $total_cost = $this->base_cost + ($this->weight * config('delivery.weight_factor')) + ($this->distance * config('delivery.distance_factor'));
 
-        if (!is_null($offer)
-            && $offer->isEligible()
-        ) {
-            $this->setDiscountAmount($offer->getDiscountRate() * $total_cost);
+        if ($this->isEligible()) {
+            $this->setDiscountAmount($this->getDiscountRate() * $total_cost);
             return $total_cost - $this->getDiscountAmount();
         }
 
         $this->setDiscountAmount(0);
         return $total_cost;
+    }
+
+    /**
+     * @param string|null $offer_code
+     * @return void
+     */
+    public function initiateOffer(string $offer_code = null)
+    {
+        $this->setOffer($offer_code);
     }
 }

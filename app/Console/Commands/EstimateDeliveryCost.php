@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\DeliveryService\DeliveryCost;
+use App\Offer\Offer;
 use App\Offer\OfferFactory;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
@@ -53,10 +54,14 @@ class EstimateDeliveryCost extends Command
                 $delivery_cost->setDistance($package_distance);
 
                 try {
-                    $offer_factory = new OfferFactory();
-                    $offer = $offer_factory->initialize($package_offer_code, $delivery_cost);
+                    // each offer is implemented in a separate file which makes it difficult to add a new offer as it requires code changes every time we want to add a new offer/update which is not convenient.
+//                    $offer_factory = new OfferFactory();
+//                    $offer = $offer_factory->initialize($package_offer_code, $delivery_cost);
 
-                    $delivery_cost_total = $delivery_cost->calculate($offer);
+//                    $offer = new Offer($delivery_cost, $package_offer_code);
+
+                    $delivery_cost->initiateOffer($package_offer_code);
+                    $delivery_cost_total = $delivery_cost->calculate();
                 } catch (\Exception $e) {
                     $delivery_cost_total = $delivery_cost->calculate();
                 }

@@ -58,6 +58,21 @@ Once the containers are running:
 
 ![delivery:cost 1](readme/app-1.gif)
 
+### Adding new offer
+
+Offer configuration can be found in `config/offer.php` file. Simply add a new set of offer configuration to add a new offer:
+
+```
+  'ofrXXX' => [
+        'code' => 'OFRXXX',
+        'discount' => 0.2,
+        'min_distance' => 10,
+        'max_distance' => 200,
+        'min_weight' => 90,
+        'max_weight' => 300,
+    ]
+```
+
 ### Testing
 To run the test, execute the following command:
 

@@ -41,8 +41,8 @@ I'm using Laravel Sail because it provides easy and a great starting point for b
 To deploy, clone the repository by running these commands:
 
 ```bash
-  mkdir everest-engineering && cd everest-engineering
-  git clone https://github.com/kanwarkamli/everest-engineering.git .
+  mkdir engineering && cd engineering
+  git clone https://github.com/kanwarkamli/engineering.git .
   ./vendor/bin/sail up
 ```
 
